@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "skills/**/SKILL.md"
+      instructions: >-
+        Verify that the skill follows Linux kernel Documentation/process/coding-assistants.rst
+        (never instructs an AI agent to add Signed-off-by, Reviewed-by, Tested-by, Acked-by,
+        or run outbound b4 send / git send-email autonomously). Check for accidentally
+        hardcoded local paths, broken URLs, or inconsistent git/b4/checkpatch commands.
+    - path: "install.sh"
+      instructions: >-
+        Check POSIX/bash safety (proper quoting, set -euo pipefail, safe rm/ln handling,
+        and clean --uninstall behavior without touching unrelated user files).
+    - path: "README.md"
+      instructions: >-
+        Ensure CLI flags, paths, and descriptions stay consistent with install.sh and
+        skills/kernel-patch-workflow/SKILL.md.
+  tools:
+    shellcheck:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true

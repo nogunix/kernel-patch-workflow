@@ -33,7 +33,7 @@ Follows the standard [Agent Skills](https://agentskills.io/) layout
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/kernel-patch-workflow.git
+git clone https://github.com/nogunix/kernel-patch-workflow.git
 cd kernel-patch-workflow
 ./install.sh
 ```
