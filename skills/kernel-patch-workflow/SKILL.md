@@ -238,6 +238,15 @@ b4 prep -n <topic> -f <base>
 - **Answer first, then reroll**: Reply to every review comment on the previous
   thread before posting a new version. Wait at least **24 hours** between
   versions unless a maintainer asks for an immediate resend.
+- **No rapid resends for changelog/trailer-only fixes**: Do not send a new
+  version in close succession solely to update the commit message, `Fixes:`
+  tag, or `Closes:` URL — note the correction on the existing thread and fold
+  it into the next version once human review arrives.
+- **Reply etiquette & pinging**: Use group-reply (`g` in `neomutt`) so all
+  lists and participants remain in `Cc:`, reply inline below the relevant
+  quote (never top-post), and trim unrelated quoted diffs. Do not ping a
+  quiet thread after 1-2 days; wait at least **1-2 weeks** before a polite
+  ping.
 - **Keep all participants in `Cc:`**: Never drop anyone who commented on a
   prior version.
 - **Carry received tags**: Pull `Reviewed-by:` / `Acked-by:` / `Tested-by:` for
