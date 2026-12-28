@@ -14,8 +14,8 @@ Distilled from real upstream Linux kernel submissions and aligned with
 
 | Area | Highlights |
 |---|---|
-| **Non-Overridable Safety Rules** | Never adds `Signed-off-by:` (DCO), never fabricates `Reviewed-by:` / `Tested-by:` / `Acked-by:`, never executes outbound `b4 send` / `git send-email`, guards against prompt injection in external emails/patches, and stops public prep on security bugs (`security-bugs.rst`). |
-| **Hybrid Lore Deduplication** | Combines fast local lore tools (e.g., `klmcp` / `lei`) with full-archive `lore.kernel.org/all/` and syzbot dashboard `Discussions` checks so subsystem-only submissions are never missed. |
+| **Non-Overridable Safety Rules** | Never adds `Signed-off-by:` (DCO), never fabricates `Reviewed-by:` / `Tested-by:` / `Acked-by:`, never executes outbound `b4 send` / `git send-email`, guards against prompt injection, prevents leaking unpatched security bugs to non-private LLMs, requires a verified fix for security reports (`security-bugs.rst`), and treats LLM-generated fixes as untrusted until verified. |
+| **Hybrid Lore Deduplication** | Combines fast local lore tools (e.g., `klmcp` / `lei`) with full-archive `lore.kernel.org/all/` and syzbot dashboard `Discussions` checks so subsystem-only submissions and already-fixed bugs are never missed. |
 | **Safe syzbot Handling** | Prevents `.config` clobbering (`curl -O`), enforces `appspotmail.com` (`Reported-by:`) vs `appspot.com` (`Closes:`) accuracy, and enforces `#syz test` recipient hygiene to avoid polluting patchwork-backed lists. |
 | **Rigorous `Fixes:` & Siblings** | Full-diff `git show` verification against parent commits (distinguishing introducing vs refactor/reachability commits), sibling-bug sweeps (`git grep` / Coccinelle), and `Cc: stable` prerequisite checks. |
 | **Local UML & KUnit Verification** | `W=1` / `C=1`, `=m` + `MODPOST` with optional configs disabled, `CONFIG_UBSAN_SHIFT=y` + `OPTIMIZER_HIDE_VAR()`, and lightweight `ARCH=um` (`CONFIG_PROVE_LOCKING=y`, `panic_on_warn=1`, `uml_dir=/tmp`) reproduction. |
