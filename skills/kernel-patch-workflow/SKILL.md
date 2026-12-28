@@ -42,9 +42,11 @@ license: GPL-2.0-only
      vulnerability details or reproducers to non-private cloud LLMs or
      external services; use local/private models only, as prompts and
      findings can leak to other users or training data.
-   - **No bare or speculative security reports**: The kernel security team
-     does not accept vulnerability reports without a verified fix, nor
-     mass-generated "security" reports for minor hardening or non-issues.
+   - **No bare or speculative security reports**: Under this skill, do not
+     prepare or submit vulnerability reports without a verified fix, nor
+     mass-generated "security" reports for minor hardening or non-issues
+     (note that `security-bugs.rst` asks AI-assisted reporters to propose
+     and test a fix rather than categorically rejecting human reports).
 6. **Skepticism Toward Pattern-Matched Fixes**: Treat LLM-generated bug
    diagnoses and patches as untrusted hypotheses (roughly half are wrong or
    even bug-introducing despite convincing prose). Always verify callers,
